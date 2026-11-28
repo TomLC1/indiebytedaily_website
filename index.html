@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indie Byte Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a creator's shop window: confident, short, a little playful, made for indie devs.
+   IDEA: the page behaves like his own reel feed: tweet-style reel cards on black, the hook up top.
+   PICTURE: three real reels fanned like a phone feed, each with its view count.
+   COLOUR and TYPE: the channel's black, brand violet #8b5cf6 and lilac #bea0ff, the reel-red #ff2a2a only on view counts; Poppins (the channel's font).
+   LAYOUT: link bar first (it is the bio link), hero with the reels, proof numbers, the reels, how it works, packages, contact. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4fb,#0b0a10);--panel:light-dark(#ffffff,#15131d);--line:light-dark(#e4e0ee,#262234);
+--ink:light-dark(#16131f,#f4f2fa);--soft:light-dark(#5d5870,#a9a3bb);
+--violet:#8b5cf6;--lilac:light-dark(#6d3fe0,#bea0ff);--red:#ff2a2a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;margin-bottom:18px}
+h3{font-size:18px;font-weight:600}
+p{margin:0}
+.soft{color:var(--soft)}
+/* link bar = the bio link */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;text-decoration:none}
+.brand img{width:44px;height:44px;border-radius:50%}
+.brand b{font-size:18px}.brand span{display:block;font-size:13px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover,.links a:focus-visible{border-color:var(--violet)}
+.links svg{width:18px;height:18px;fill:currentColor}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero p.lead{font-size:18px;margin:18px 0 26px;max-width:34em}
+.hero .lead b{color:var(--lilac);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel);cursor:pointer;font:inherit;font-weight:600;color:inherit}
+.btn.main{background:var(--violet);border-color:var(--violet);color:#fff}
+.btn:focus-visible,.links a:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.mail{font-size:14px;margin-top:12px}
+.fan{position:relative;height:clamp(340px,40vw,480px)}
+.fan .reel{position:absolute;top:50%;left:50%;width:clamp(150px,17vw,220px);transform-origin:50% 100%;transition:transform .5s ease}
+.fan .reel:nth-child(1){transform:translate(-136%,-44%) rotate(-7deg)}
+.fan .reel:nth-child(2){transform:translate(-50%,-54%);z-index:2}
+.fan .reel:nth-child(3){transform:translate(36%,-44%) rotate(7deg)}
+.fan:hover .reel:nth-child(1){transform:translate(-142%,-44%) rotate(-9deg)}
+.fan:hover .reel:nth-child(3){transform:translate(42%,-44%) rotate(9deg)}
+@media (prefers-reduced-motion:reduce){.fan .reel{transition:none}}
+.reel{display:block;border-radius:18px;overflow:hidden;background:#000;border:1px solid #2a2638;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);text-decoration:none;color:#fff}
+.reel img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover}
+.views{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#000;font-weight:600;font-size:15px}
+.views i{font-style:normal;color:var(--red)}
+.views small{margin-left:auto;font-weight:400;color:#a9a3bb;font-size:13px}
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.proof div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.proof b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;color:var(--lilac);white-space:nowrap}
+.proof span{font-size:14px;color:var(--soft)}
+/* reels */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .reel{border:0;border-radius:0;box-shadow:none}
+.card .meta{padding:14px 16px 16px;display:grid;gap:6px;font-size:14px}
+.card .meta b{font-size:16px}
+.card .meta ul{list-style:none;padding:0;margin:0;display:grid;gap:2px;color:var(--soft)}
+.card .meta li span{float:right;color:var(--ink);font-variant-numeric:tabular-nums}
+.card .meta a{color:var(--lilac);font-weight:500;margin-top:4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps div{border-top:3px solid var(--violet);padding-top:14px}
+.steps h3{margin-bottom:6px}
+.steps p{font-size:15px;color:var(--soft)}
+/* packages */
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.pack.pick{border-color:var(--violet);box-shadow:0 0 0 1px var(--violet)}
+.price{font-size:32px;font-weight:700;white-space:nowrap}.price small{font-size:15px;font-weight:500;color:var(--soft)}
+.pack ul{margin:0;padding-left:18px;display:grid;gap:4px;font-size:15px}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;color:#fff;background:var(--violet);border-radius:999px;padding:3px 10px}
+.note{margin-top:16px;font-size:14px}
+/* free + contact */
+.free{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3vw,36px)}
+.free p{margin-top:10px}
+.contact{text-align:center}
+.contact h2{margin-bottom:10px}
+.addr{font-size:clamp(18px,2.6vw,24px);font-weight:600;margin:14px 0 18px;overflow-wrap:anywhere}
+.copied{min-height:22px;font-size:14px;color:var(--lilac);margin-top:10px}
+footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13px;color:var(--soft);text-align:center}
+@media(max-width:900px){.grid,.proof,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.packs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.top{flex-direction:column;align-items:stretch}.links{display:grid;grid-template-columns:1fr 1fr}.links a{justify-content:center}
+.hero,.free{grid-template-columns:minmax(0,1fr)}.hero .copy{order:0}.fan{order:1;height:300px}.fan .reel{width:112px}.fan .views{font-size:13px;padding:7px 9px}.fan .views small{display:none}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card .meta{padding:10px 12px 12px;font-size:13px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top" id="top"><img src="avatar.png" alt="Indie Byte Daily logo"><div><b>Indie Byte Daily</b><span>@indiebytedaily · new indie games every day</span></div></a>
+  <nav class="links" aria-label="Channels">
+    <a href="https://www.tiktok.com/@indiebytedaily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-1.8-2.5V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6Z"/></svg>TikTok</a>
+    <a href="https://www.instagram.com/indiebytedaily/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3Zm0 7.8A3.1 3.1 0 1 1 15.1 12 3.1 3.1 0 0 1 12 15.1Zm6-8a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1ZM21.1 8.2a5.4 5.4 0 0 0-1.5-3.8 5.4 5.4 0 0 0-3.8-1.5C14.3 2.8 9.7 2.8 8.2 2.9a5.4 5.4 0 0 0-3.8 1.5 5.4 5.4 0 0 0-1.5 3.8c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.4 5.4 0 0 0 3.8 1.5c1.5.1 6.1.1 7.6 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6Zm-2 9.4a3.1 3.1 0 0 1-1.7 1.8c-1.2.5-4.1.4-5.4.4s-4.2.1-5.4-.4a3.1 3.1 0 0 1-1.8-1.8c-.5-1.2-.4-4.1-.4-5.4s-.1-4.2.4-5.4a3.1 3.1 0 0 1 1.8-1.8C7.8 4.5 10.7 4.6 12 4.6s4.2-.1 5.4.4a3.1 3.1 0 0 1 1.8 1.8c.5 1.2.4 4.1.4 5.4s.1 4.2-.4 5.4Z"/></svg>Instagram</a>
+    <a href="https://www.youtube.com/@indiebytedaily"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .4-3.8 31 31 0 0 0-.4-3.8ZM10 14.9V9.1l5 2.9Z"/></svg>YouTube</a>
+    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3Zm2 2v.5l7 4.6 7-4.6V7Zm14 2.9-7 4.6-7-4.6V17h14Z"/></svg>Work with me</a>
+  </nav>
+</header>
+
+<section class="band">
+  <div class="wrap hero">
+    <div class="copy">
+      <h1>Short videos that get indie games seen</h1>
+      <p class="lead">I turn your trailer and gameplay into ready-to-post TikToks, Reels and Shorts, in the same style that took one of my reels to <b>222K views</b> on TikTok.</p>
+      <div class="cta">
+        <a class="btn main" href="#contact">Work with me</a>
+        <a class="btn" href="#reels">See the reels</a>
+      </div>
+      <p class="mail soft">Or just email <b>indiebytedaily@gmail.com</b></p>
+    </div>
+    <div class="fan" aria-label="Three of my reels">
+      <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="xeno.jpg" alt="Reel: in this indie game you check documents to spot alien terrorists"><div class="views">▶ 133K+ <small>XenoFeels</small></div></a>
+      <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="shooter.jpg" alt="Reel: Ultrakill movement meets elemental bullet-crafting in a weird shooter"><div class="views">▶ <i>222K</i> <small>TikTok</small></div></a>
+      <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="valor.jpg" alt="Reel: a first-person souls-like in a Napoleonic war, from the creators of Ghostrunner"><div class="views">▶ 111K+ <small>Valor Mortis</small></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap proof">
+    <div><b>222K</b><span>views on a single reel</span></div>
+    <div><b>570K+</b><span>views on my 8 best reels</span></div>
+    <div><b>190K+</b><span>views in the last 3 weeks</span></div>
+    <div><b>50+</b><span>indie games featured</span></div>
+  </div>
+</section>
+
+<section class="band" id="reels">
+  <div class="wrap">
+    <h2>Best reels</h2>
+    <div class="grid" id="grid"></div>
+    <p class="note soft">Views on TikTok, Instagram Reels (with Facebook) and YouTube Shorts, as of 27 November 2026.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div><h3>1. Send your stuff</h3><p>Trailer, press kit, gameplay clips, or a Steam key and I'll capture my own.</p></div>
+      <div><h3>2. I find the hook</h3><p>The one moment and the one line that make someone stop scrolling.</p></div>
+      <div><h3>3. You get the reels</h3><p>Vertical, captioned and ready to post, with a hook, caption and hashtags for each platform.</p></div>
+      <div><h3>4. Post and learn</h3><p>You post on your channels; I tell you which hooks worked so the next batch is better.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="packages">
+  <div class="wrap">
+    <h2>Packages</h2>
+    <div class="packs">
+      <div class="pack"><h3>Starter</h3><div class="price">from €250 <small>/ month</small></div><ul><li>8 reels a month (about 2 a week)</li><li>Hook, caption and hashtags for each</li><li>One round of changes per reel</li></ul></div>
+      <div class="pack pick"><span class="tag">Recommended</span><h3>Growth</h3><div class="price">from €450 <small>/ month</small></div><ul><li>16 reels a month (about 4 a week)</li><li>Hook tests: two versions of your best clips</li><li>Monthly note on what worked</li></ul></div>
+      <div class="pack"><h3>Launch pack</h3><div class="price">from €300 <small>one-off</small></div><ul><li>6 reels for a launch, demo or Steam Next Fest</li><li>A short cut-down of your trailer</li><li>Delivered before your date</li></ul></div>
+    </div>
+    <p class="note soft">Something different in mind? Email me and we'll shape it around your game.</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap free">
+    <div><h2 style="margin:0">Just want your game on the channel?</h2><p class="soft">Send it over. Featuring games on Indie Byte Daily is free when it fits the channel: a key, a demo or your press kit is all I need.</p></div>
+    <div class="cta"><a class="btn main" href="#contact">Send your game</a></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Let's make your game impossible to scroll past</h2>
+    <p class="soft">Tell me about your game and your release date. I reply within a day or two.</p>
+    <p class="addr">indiebytedaily@gmail.com</p>
+    <div class="cta" style="justify-content:center">
+      <a class="btn main" href="mailto:indiebytedaily@gmail.com?subject=Reels%20for%20my%20game">Email me</a>
+      <button class="btn" id="copy" type="button">Copy address</button>
+    </div>
+    <p class="copied" id="copied" aria-live="polite"></p>
+  </div>
+</section>
+
+<footer>Indie Byte Daily · daily indie game trailers & hidden gems · Portugal</footer>
+
+<script>
+{
+const T='https://www.tiktok.com/@indiebytedaily';
+const reels=[
+  {img:'shooter.jpg',game:'Vincit',hook:'"Ultrakill movement meets elemental bullet-crafting"',total:'222K',by:[['TikTok','222.2K']],url:T},
+  {img:'xeno.jpg',game:'XenoFeels',hook:'"Check documents to spot alien terrorists"',total:'133K+',by:[['TikTok','130.2K'],['YouTube','3.4K']],url:T},
+  {img:'valor.jpg',game:'Valor Mortis',hook:'"From the creators of Ghostrunner"',total:'111K+',by:[['Instagram','56.6K'],['TikTok','54.7K']],url:T},
+  {img:'laica.jpg',game:'Laica',hook:'"Cozy space life sim that turns into a nightmare"',total:'34K+',by:[['TikTok','24.6K'],['YouTube','9.8K']],url:'https://www.tiktok.com/@indiebytedaily/video/7712551048971406631'},
+  {img:'aliens.jpg',game:'Aliens Took My Stuff',hook:'"You and your friends are aliens collecting DNA"',total:'23K+',by:[['YouTube','22K'],['TikTok','1.1K']],url:'https://www.youtube.com/shorts/51j0KdpkdkM'},
+  {img:'slamtank.jpg',game:'Slam Tank',hook:'"A tank game that plays like Devil May Cry"',total:'18K+',by:[['YouTube','10.6K'],['TikTok','6.8K'],['Instagram','1.5K']],url:'https://www.youtube.com/shorts/dJPsBMQ-qXY'},
+  {img:'titanfall.jpg',game:'EMPULSE',hook:'"Is this the next Titanfall?"',total:'16K+',by:[['TikTok','16.6K']],url:T},
+  {img:'spine.jpg',game:'SPINE',hook:'"Fight exactly like John Wick"',total:'16K+',by:[['YouTube','14.2K'],['Instagram','1.7K'],['TikTok','0.6K']],url:'https://www.youtube.com/shorts/V67AnjHngSA'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('grid').innerHTML=reels.map(r=>`<article class="card">
+  <a class="reel" href="${esc(r.url)}"><img src="${esc(r.img)}" alt="Reel for ${esc(r.game)}" loading="lazy"><div class="views">▶ <i>${esc(r.total)}</i> <small>views</small></div></a>
+  <div class="meta"><b>${esc(r.game)}</b><span class="soft">${esc(r.hook)}</span>
+  <ul>${r.by.map(([p,v])=>`<li>${esc(p)} <span>${esc(v)}</span></li>`).join('')}</ul>
+  <a href="${esc(r.url)}">Watch it</a></div></article>`).join('');
+const btn=document.getElementById('copy'),out=document.getElementById('copied');
+btn.addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText('indiebytedaily@gmail.com');out.textContent='Copied: indiebytedaily@gmail.com';}
+  catch(e){out.textContent='Copy it from above: indiebytedaily@gmail.com';}
+});
+}
+</script>
+</body>
+</html>
