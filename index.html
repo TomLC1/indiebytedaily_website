@@ -119,7 +119,7 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
   <div class="wrap hero">
     <div class="copy">
       <h1>Short videos that get indie games seen</h1>
-      <p class="lead">I turn your trailer and gameplay into ready-to-post TikToks, Reels and Shorts, in the same style that took one of my reels to <b>222K views</b> on TikTok.</p>
+      <p class="lead">I turn your trailer and gameplay into ready-to-post TikToks, Reels and Shorts, in the same style that took two of my reels past <b>220K views</b> on TikTok.</p>
       <div class="cta">
         <a class="btn main" href="#contact">Work with me</a>
         <a class="btn" href="#reels">See the reels</a>
@@ -127,7 +127,7 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
       <p class="mail soft">Or just email <b>indiebytedaily@gmail.com</b></p>
     </div>
     <div class="fan" aria-label="Three of my reels">
-      <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="xeno.jpg" alt="Reel: in this indie game you check documents to spot alien terrorists"><div class="views">▶ 133K+ <small>XenoFeels</small></div></a>
+      <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="nima.jpg" alt="Reel: you lost your memory, and your mom is testing if you're really her daughter"><div class="views">▶ 220K+ <small>Am I Nima</small></div></a>
       <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="shooter.jpg" alt="Reel: Ultrakill movement meets elemental bullet-crafting in a weird shooter"><div class="views">▶ <i>222K</i> <small>TikTok</small></div></a>
       <a class="reel" href="https://www.tiktok.com/@indiebytedaily"><img src="valor.jpg" alt="Reel: a first-person souls-like in a Napoleonic war, from the creators of Ghostrunner"><div class="views">▶ 111K+ <small>Valor Mortis</small></div></a>
     </div>
@@ -137,8 +137,8 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
 <section class="band" style="padding-top:0">
   <div class="wrap proof">
     <div><b>222K</b><span>views on a single reel</span></div>
-    <div><b>570K+</b><span>views on my 8 best reels</span></div>
-    <div><b>190K+</b><span>views in the last 3 weeks</span></div>
+    <div><b>780K+</b><span>views on my 8 best reels</span></div>
+    <div><b>2</b><span>reels past 200K views</span></div>
     <div><b>50+</b><span>indie games featured</span></div>
   </div>
 </section>
@@ -202,13 +202,13 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
 const T='https://www.tiktok.com/@indiebytedaily';
 const reels=[
   {img:'shooter.jpg',game:'Vincit',hook:'"Ultrakill movement meets elemental bullet-crafting"',total:'222K',by:[['TikTok','222.2K']],url:T},
+  {img:'nima.jpg',game:'Am I Nima',hook:'"You lost your memory, and your mom is testing if you\'re really her daughter"',total:'220K+',by:[['TikTok','220.6K']],url:T},
   {img:'xeno.jpg',game:'XenoFeels',hook:'"Check documents to spot alien terrorists"',total:'133K+',by:[['TikTok','130.2K'],['YouTube','3.4K']],url:T},
   {img:'valor.jpg',game:'Valor Mortis',hook:'"From the creators of Ghostrunner"',total:'111K+',by:[['Instagram','56.6K'],['TikTok','54.7K']],url:T},
   {img:'laica.jpg',game:'Laica',hook:'"Cozy space life sim that turns into a nightmare"',total:'34K+',by:[['TikTok','24.6K'],['YouTube','9.8K']],url:'https://www.tiktok.com/@indiebytedaily/video/7712551048971406631'},
   {img:'aliens.jpg',game:'Aliens Took My Stuff',hook:'"You and your friends are aliens collecting DNA"',total:'23K+',by:[['YouTube','22K'],['TikTok','1.1K']],url:'https://www.youtube.com/shorts/51j0KdpkdkM'},
   {img:'slamtank.jpg',game:'Slam Tank',hook:'"A tank game that plays like Devil May Cry"',total:'18K+',by:[['YouTube','10.6K'],['TikTok','6.8K'],['Instagram','1.5K']],url:'https://www.youtube.com/shorts/dJPsBMQ-qXY'},
   {img:'titanfall.jpg',game:'EMPULSE',hook:'"Is this the next Titanfall?"',total:'16K+',by:[['TikTok','16.6K']],url:T},
-  {img:'spine.jpg',game:'SPINE',hook:'"Fight exactly like John Wick"',total:'16K+',by:[['YouTube','14.2K'],['Instagram','1.7K'],['TikTok','0.6K']],url:'https://www.youtube.com/shorts/V67AnjHngSA'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('grid').innerHTML=reels.map(r=>`<article class="card">
