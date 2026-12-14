@@ -69,6 +69,12 @@ p{margin:0}
 .proof span{font-size:14px;color:var(--soft)}
 /* reels */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+/* own stream clips */
+.clips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.clip{display:flex;flex-direction:column;gap:6px;padding:20px 18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;color:var(--ink);text-decoration:none}
+.clip b{font-size:34px;font-weight:700;line-height:1}.clip b i{font-style:normal;color:var(--lilac)}
+.clip span{color:var(--soft);font-size:14px}.clip u{margin-top:auto;padding-top:8px;color:var(--lilac);font-size:14px}
+@media(max-width:900px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
 .card .reel{border:0;border-radius:0;box-shadow:none}
 .card .meta{padding:14px 16px 16px;display:grid;gap:6px;font-size:14px}
@@ -148,6 +154,19 @@ footer{padding:22px max(5vw,16px);border-top:1px solid var(--line);font-size:13p
     <h2>Best reels</h2>
     <div class="grid" id="grid"></div>
     <p class="note soft">Views on TikTok, Instagram Reels (with Facebook) and YouTube Shorts, as of 14 December 2026.</p>
+  </div>
+</section>
+
+<section class="band" id="clips" style="padding-top:0">
+  <div class="wrap">
+    <h2>Not just trailers</h2>
+    <p class="soft" style="margin:-6px 0 18px">I also edit gameplay clips from my own stream, Tom&amp;Potato: webcam, reactions and the funny moments.</p>
+    <div class="clips">
+      <a class="clip" href="https://www.instagram.com/reel/DRze-6hiKPy/"><b>▶ <i>270K</i></b><span>views on Instagram</span><u>Watch it</u></a>
+      <a class="clip" href="https://www.instagram.com/reel/DQWfPlyiMXY/"><b>▶ <i>170K</i></b><span>views on Instagram</span><u>Watch it</u></a>
+      <a class="clip" href="https://www.instagram.com/reel/DVhTfhFCApa/"><b>▶ <i>160K</i></b><span>views on Instagram</span><u>Watch it</u></a>
+      <a class="clip" href="https://www.instagram.com/reel/DRCzSrZCA0d/"><b>▶ <i>140K</i></b><span>views on Instagram</span><u>Watch it</u></a>
+    </div>
   </div>
 </section>
 
